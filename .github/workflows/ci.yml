@@ -134,13 +134,17 @@ jobs:
           cache: true
           cache-dependency-path: dsr-verifier-cli/go.sum
 
+      # The pnpm and Node versions are read from the wallow checkout, so this
+      # job cannot fall behind it again. Pinned copies here (pnpm 9.1.0,
+      # Node 22) made `pnpm install --frozen-lockfile` fail once wallow moved
+      # to pnpm 10 and Node 24.
       - uses: pnpm/action-setup@v4
         with:
-          version: '9.1.0'
+          package_json_file: wallow/package.json
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: wallow/package.json
           cache: pnpm
           cache-dependency-path: wallow/pnpm-lock.yaml
 
