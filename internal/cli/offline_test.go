@@ -22,7 +22,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/cli"
+	"github.com/whiteseam/dsr-verifier-cli/internal/cli"
 )
 
 // blockingTransport is an http.RoundTripper that fails the test if used.

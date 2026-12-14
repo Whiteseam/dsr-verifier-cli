@@ -29,9 +29,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/bundle"
-	"github.com/deja-app/dsr-verifier-cli/internal/dsr"
-	"github.com/deja-app/dsr-verifier-cli/internal/verify"
+	"github.com/whiteseam/dsr-verifier-cli/internal/bundle"
+	"github.com/whiteseam/dsr-verifier-cli/internal/dsr"
+	"github.com/whiteseam/dsr-verifier-cli/internal/verify"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────

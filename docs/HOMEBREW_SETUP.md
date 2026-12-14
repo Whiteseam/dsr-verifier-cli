@@ -1,3 +1,8 @@
+> **Not set up under Whiteseam (14 Dec 2026).** There is no Homebrew tap for
+> the repository's new home, github.com/Whiteseam/dsr-verifier-cli, and the
+> release pipeline no longer updates one. This file is kept as a template; the
+> `deja-app` names below describe the retired tap and must not be used.
+
 # Homebrew tap setup (deja-app)
 
 Per the CLI verifier spec, macOS auditors install via Homebrew. This uses a **second repository** alongside the CLI.
@@ -5,7 +10,7 @@ Per the CLI verifier spec, macOS auditors install via Homebrew. This uses a **se
 | Repo | Homebrew name | Install command |
 |------|----------------|-----------------|
 | [deja-app/homebrew-tap](https://github.com/deja-app/homebrew-tap) | `deja-app/tap` | `brew install deja-app/tap/dsr-verifier-cli` |
-| [deja-app/dsr-verifier-cli](https://github.com/deja-app/dsr-verifier-cli) | — | source + GitHub Releases |
+| [deja-app/dsr-verifier-cli](https://github.com/Whiteseam/dsr-verifier-cli) | — | source + GitHub Releases |
 
 ---
 
@@ -37,7 +42,7 @@ Create a GitHub **Personal Access Token**:
 - **Classic:** scope **`repo`** (or limit to `homebrew-tap` if using a machine user)
 - **Fine-grained:** repository access **only** `deja-app/homebrew-tap`, permissions **Contents** (Read and write), **Metadata** (Read), **Actions** (Read and write)
 
-Add to [dsr-verifier-cli → Settings → Secrets → Actions](https://github.com/deja-app/dsr-verifier-cli/settings/secrets/actions):
+Add to [dsr-verifier-cli → Settings → Secrets → Actions](https://github.com/Whiteseam/dsr-verifier-cli/settings/secrets/actions):
 
 - Name: `HOMEBREW_TAP_TOKEN`
 - Value: `ghp_...` or `github_pat_...`
@@ -73,4 +78,4 @@ dsr-verifier-cli --version
 | Dispatch 404 | Repo must be `deja-app/homebrew-tap` |
 | Dispatch 401 | Regenerate `HOMEBREW_TAP_TOKEN` |
 | `brew install` 404 | No release yet, or formula SHA placeholders not updated — check tap repo commits |
-| Wrong binary URL | Formula must use `github.com/deja-app/dsr-verifier-cli/releases/...` |
+| Wrong binary URL | Formula must use `github.com/whiteseam/dsr-verifier-cli/releases/...` |

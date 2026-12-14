@@ -17,7 +17,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/dsr"
+	"github.com/whiteseam/dsr-verifier-cli/internal/dsr"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────

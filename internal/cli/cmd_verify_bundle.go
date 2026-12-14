@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/bundle"
-	"github.com/deja-app/dsr-verifier-cli/internal/verify"
+	"github.com/whiteseam/dsr-verifier-cli/internal/bundle"
+	"github.com/whiteseam/dsr-verifier-cli/internal/verify"
 )
 
 // bundleVerifyOpts holds parsed flags for the verify-bundle command.

@@ -24,8 +24,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/dsr"
-	dsrerrors "github.com/deja-app/dsr-verifier-cli/internal/errors"
+	"github.com/whiteseam/dsr-verifier-cli/internal/dsr"
+	dsrerrors "github.com/whiteseam/dsr-verifier-cli/internal/errors"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -78,7 +78,7 @@ output:
 
 ```
 dsr-verifier-cli v1.1.0 (commit: <git-sha>)
-DSR/1.0.1 · MIT License · https://github.com/deja-app/dsr-verifier-cli
+DSR/1.0.1 · MIT License · https://github.com/Whiteseam/dsr-verifier-cli
 ```
 
 When a new DSR format version is released (e.g., DSR/2.0.0), support for it will
@@ -103,6 +103,21 @@ major release without a deprecation notice in the release notes.
 
 ## Changelog
 
+### v1.7.3 (2026-12-14)
+
+**Patch — the repository moved**
+
+- The source and releases now live at
+  `github.com/Whiteseam/dsr-verifier-cli`. The earlier repository is retired.
+- Module path renamed to `github.com/whiteseam/dsr-verifier-cli` across all
+  import paths and build flags.
+- No change to verification behaviour: the same receipts verify, with the
+  same results.
+- Homebrew install is not offered from the new home yet. Download the
+  binary for your platform from GitHub Releases.
+
+---
+
 ### v1.1.1 (2026-07-08)
 
 **Patch — binary currency fix**
@@ -111,9 +126,9 @@ major release without a deprecation notice in the release notes.
   (DSR/1.0.2 flat-JSON receipts now parse correctly; v1.1.0 binary predated
   this change and could not verify current receipts).
 - `--version` output corrected: license updated to `Apache-2.0`, URL updated
-  to `github.com/deja-app/dsr-verifier-cli`.
+  to `github.com/whiteseam/dsr-verifier-cli`.
 - Module path renamed from `github.com/deja-dev` to `github.com/deja-app`
-  across all import paths; `go install github.com/deja-app/dsr-verifier-cli@latest`
+  across all import paths; `go install github.com/whiteseam/dsr-verifier-cli@latest`
   now resolves correctly.
 - Homebrew tap moved to `deja-app/homebrew-tap`; install command is now
   `brew install deja-app/tap/dsr-verifier-cli`.

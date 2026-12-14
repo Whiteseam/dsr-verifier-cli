@@ -23,14 +23,9 @@ issuing organization for their public key file.
 
 ## Step 1 — Install the CLI
 
-**macOS (recommended):**
-```
-brew install deja-app/tap/dsr-verifier-cli
-```
+**macOS, Linux and Windows — direct download:**
 
-**Linux / Windows — direct download:**
-
-Go to https://github.com/deja-app/dsr-verifier-cli/releases and download the
+Go to https://github.com/Whiteseam/dsr-verifier-cli/releases and download the
 binary for your platform. Verify the SHA-256 checksum against the values
 listed in the release notes before running the binary.
 
@@ -42,7 +37,7 @@ dsr-verifier-cli --version
 You should see something like:
 ```
 dsr-verifier-cli v1.0.0 (commit: a3f8c2e)
-DSR/1.0.1 · MIT License · https://github.com/deja-app/dsr-verifier-cli
+DSR/1.0.1 · MIT License · https://github.com/Whiteseam/dsr-verifier-cli
 Offline · zero network calls
 ```
 
