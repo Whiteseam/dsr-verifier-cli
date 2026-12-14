@@ -13,8 +13,6 @@ Engineer: bump version + tag → git push tag
                     GitHub Actions: test → build (5 targets) → release
                                                                     ↓
                                         GitHub Release (binaries + SHA256SUMS + GPG sig)
-                                                                    ↓
-                                              Homebrew tap auto-update
 ```
 
 The entire pipeline is automated after the engineer pushes a version tag.
@@ -30,7 +28,6 @@ Manual steps are limited to: version bump, tagging, and post-release verificatio
 - [ ] `go.sum` is committed
 - [ ] CHANGELOG entry written (if maintained)
 - [ ] GPG signing key accessible (stored in GitHub secret `GPG_SIGNING_KEY`)
-- [ ] Homebrew tap token valid (stored in GitHub secret `HOMEBREW_TAP_TOKEN`)
 
 ---
 
@@ -73,12 +70,12 @@ This triggers the GitHub Actions release pipeline automatically.
 
 ## Step 3: Watch the pipeline
 
-Monitor at: `https://github.com/deja-app/dsr-verifier-cli/actions`
+Monitor at: `https://github.com/Whiteseam/dsr-verifier-cli/actions`
 
 The pipeline runs in three stages:
 1. **Test** (~1 min) — full test suite on the pinned toolchain
 2. **Build** (~3 min) — parallel cross-compilation for all 5 targets
-3. **Release** (~1 min) — checksums, GPG signature, GitHub Release, Homebrew dispatch
+3. **Release** (~1 min) — checksums, GPG signature, GitHub Release
 
 If any stage fails, the release is not created. Fix the issue, delete the tag,
 and re-tag:
@@ -98,14 +95,14 @@ After the pipeline completes, verify:
 VERSION=v1.0.1
 
 # Download the checksums and signature
-curl -LO "https://github.com/deja-app/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS"
-curl -LO "https://github.com/deja-app/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS.asc"
+curl -LO "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS"
+curl -LO "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS.asc"
 
 # Verify GPG signature
 gpg --verify SHA256SUMS.asc SHA256SUMS
 
 # Download one binary and verify its checksum
-curl -LO "https://github.com/deja-app/dsr-verifier-cli/releases/download/${VERSION}/dsr-verifier-cli-${VERSION}-linux-amd64.tar.gz"
+curl -LO "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/${VERSION}/dsr-verifier-cli-${VERSION}-linux-amd64.tar.gz"
 sha256sum --check --ignore-missing SHA256SUMS
 
 # Extract and run
@@ -115,25 +112,11 @@ tar -xzf "dsr-verifier-cli-${VERSION}-linux-amd64.tar.gz"
 
 ---
 
-## Step 5: Verify the Homebrew tap updated
+## Step 5: Homebrew
 
-The release pipeline dispatches an update event to the
-`deja-app/homebrew-tap` repository. Confirm the formula was updated:
-
-```bash
-# Check that the tap repo has a new commit
-gh api repos/deja-app/homebrew-tap/commits/main \
-  --jq '.commit.message'
-
-# Should show something like: "chore: bump dsr-verifier-cli to v1.0.1"
-```
-
-Test the Homebrew install in a clean environment:
-```bash
-brew uninstall dsr-verifier-cli 2>/dev/null || true
-brew install deja-app/tap/dsr-verifier-cli
-dsr-verifier-cli --version
-```
+There is no Homebrew tap under the Whiteseam organisation, and the release
+pipeline does not update one. `homebrew/` and `docs/HOMEBREW_SETUP.md` are
+kept as templates for when a tap is set up.
 
 ---
 
@@ -144,7 +127,7 @@ Update it after each release:
 
 1. Replace the `VERSION` placeholder with the new tag
 2. Update the SHA-256 checksums from the `SHA256SUMS` file
-3. Publish the GitHub release at https://github.com/deja-app/dsr-verifier-cli/releases
+3. Publish the GitHub release at https://github.com/Whiteseam/dsr-verifier-cli/releases
 
 Alternatively, this step can be automated as part of the release pipeline
 (open task: wire `download/index.html` to CI substitution).
@@ -157,19 +140,10 @@ Alternatively, this step can be automated as part of the release pipeline
 |-------------|-----------------|------------------|
 | `GPG_SIGNING_KEY` | Armored ed25519 or RSA GPG private key for the Déjà release key | Annually |
 | `GPG_PASSPHRASE` | Passphrase for the GPG key | Matches key rotation |
-| `HOMEBREW_TAP_TOKEN` | GitHub personal access token with `repo` scope for the `homebrew-tap` repo | Annually |
 
 **The GPG private key is never committed to any repository.** It lives
 exclusively in GitHub Secrets and in secure cold storage. The public key
 is published at `https://deja.dev/release-key.asc` and on public keyservers.
-
----
-
-## Homebrew tap structure
-
-The `deja-app/homebrew-tap` repository must contain:
-- `Formula/dsr-verifier-cli.rb` — the formula (see `homebrew/dsr-verifier-cli.rb` in this repo for the template)
-- `.github/workflows/update-formula.yml` — the workflow that receives the `new-release` dispatch and commits the updated formula (see `homebrew/tap-update-workflow.yml` in this repo for the reference implementation)
 
 ---
 

@@ -41,8 +41,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/dsr"
-	"github.com/deja-app/dsr-verifier-cli/internal/verify"
+	"github.com/whiteseam/dsr-verifier-cli/internal/dsr"
+	"github.com/whiteseam/dsr-verifier-cli/internal/verify"
 )
 
 const parityDir = "testdata/parity"

@@ -22,9 +22,9 @@ package verify_test
 import (
 	"testing"
 
-	"github.com/deja-app/dsr-verifier-cli/internal/dsr"
-	dsrerrors "github.com/deja-app/dsr-verifier-cli/internal/errors"
-	"github.com/deja-app/dsr-verifier-cli/internal/verify"
+	"github.com/whiteseam/dsr-verifier-cli/internal/dsr"
+	dsrerrors "github.com/whiteseam/dsr-verifier-cli/internal/errors"
+	"github.com/whiteseam/dsr-verifier-cli/internal/verify"
 )
 
 // ─── helpers ─────────────────────────────────────────────────────────────────

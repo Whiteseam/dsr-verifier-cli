@@ -1,3 +1,6 @@
+# NOT SET UP UNDER WHITESEAM (14 Dec 2026). There is no Homebrew tap for the
+# repository's new home; this file is kept as a template. The deja-app tap
+# named below is retired and must not be used.
 # Homebrew formula template (live copy: github.com/deja-app/homebrew-tap/Formula/dsr-verifier-cli.rb)
 #
 # Install:
@@ -9,13 +12,13 @@
 
 class DsrVerifierCli < Formula
   desc "Offline DSR/1.0.1 receipt and evidence bundle verifier"
-  homepage "https://github.com/deja-app/dsr-verifier-cli"
+  homepage "https://github.com/Whiteseam/dsr-verifier-cli"
   license "MIT"
   version "1.4.1"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/deja-app/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-darwin-arm64.tar.gz"
+      url "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-darwin-arm64.tar.gz"
       sha256 "REPLACE_WITH_SHA256_DARWIN_ARM64"
 
       def install
@@ -24,7 +27,7 @@ class DsrVerifierCli < Formula
     end
 
     if Hardware::CPU.intel?
-      url "https://github.com/deja-app/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-darwin-amd64.tar.gz"
+      url "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-darwin-amd64.tar.gz"
       sha256 "REPLACE_WITH_SHA256_DARWIN_AMD64"
 
       def install
@@ -35,7 +38,7 @@ class DsrVerifierCli < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/deja-app/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-linux-arm64.tar.gz"
+      url "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-linux-arm64.tar.gz"
       sha256 "REPLACE_WITH_SHA256_LINUX_ARM64"
 
       def install
@@ -44,7 +47,7 @@ class DsrVerifierCli < Formula
     end
 
     if Hardware::CPU.intel?
-      url "https://github.com/deja-app/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-linux-amd64.tar.gz"
+      url "https://github.com/Whiteseam/dsr-verifier-cli/releases/download/v#{version}/dsr-verifier-cli-v#{version}-linux-amd64.tar.gz"
       sha256 "REPLACE_WITH_SHA256_LINUX_AMD64"
 
       def install

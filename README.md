@@ -13,7 +13,7 @@ An auditor's job is to verify evidence, not to trust tools on faith. This CLI is
 auditable end-to-end:
 
 - **Audit the source.** Every line of verification logic is published at
-  `github.com/deja-app/dsr-verifier-cli`. There is nothing to hide.
+  `github.com/whiteseam/dsr-verifier-cli`. There is nothing to hide.
 - **Rebuild from source.** The build is reproducible: same source + same Go 1.22.3 toolchain =
   byte-for-byte identical binary. See `BUILD.md`.
 - **Verify our binaries with your own builds.** Every release ships a GPG-signed `SHA256SUMS`
@@ -44,16 +44,10 @@ No login. No account. No network access. Just the `.dsr` file and the customer's
 
 ## Install
 
-**macOS (Homebrew — recommended):**
-
-```bash
-brew install deja-app/tap/dsr-verifier-cli
-```
-
 **macOS, Linux, and Windows (direct download):**
 
 Download the binary for your platform from
-[GitHub Releases](https://github.com/deja-app/dsr-verifier-cli/releases). Each release includes
+[GitHub Releases](https://github.com/Whiteseam/dsr-verifier-cli/releases). Each release includes
 binaries for macOS (Apple Silicon and Intel), Linux (amd64 and arm64), and Windows (amd64), plus
 a GPG-signed `SHA256SUMS` file. Verify the checksum before running — see
 [docs/RELEASE.md](docs/RELEASE.md) for the full procedure.
@@ -107,7 +101,7 @@ for the exact construction).
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Any user — 15 most common verification failures |
 | [docs/SECURITY.md](docs/SECURITY.md) | Security reviewer — cryptographic design and import graph audit |
 | [docs/VERSIONING.md](docs/VERSIONING.md) | Any user — compatibility commitments and support window |
-| [docs/HOMEBREW_SETUP.md](docs/HOMEBREW_SETUP.md) | Engineers — Homebrew tap + `HOMEBREW_TAP_TOKEN` |
+| [docs/HOMEBREW_SETUP.md](docs/HOMEBREW_SETUP.md) | Engineers — Homebrew tap template (not set up under Whiteseam) |
 | [BUILD.md](BUILD.md) | Anyone building from source — reproducible build instructions |
 
 ## License

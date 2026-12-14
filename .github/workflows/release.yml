@@ -87,7 +87,7 @@ jobs:
           go build \
             -trimpath \
             -buildvcs=false \
-            -ldflags="-s -w -X github.com/deja-app/dsr-verifier-cli/internal/cli.BuildCommit=${COMMIT}" \
+            -ldflags="-s -w -X github.com/whiteseam/dsr-verifier-cli/internal/cli.BuildCommit=${COMMIT}" \
             -o "dist/dsr-verifier-cli${EXT}" \
             ./cmd/dsr-verifier-cli
 
@@ -113,7 +113,7 @@ jobs:
 
   # ─────────────────────────────────────────────────────────────────────────
   # 3. Collect all archives, generate SHA-256 checksums, sign them with GPG,
-  #    create the GitHub Release, and trigger the Homebrew tap update.
+  #    and create the GitHub Release.
   # ─────────────────────────────────────────────────────────────────────────
   release:
     name: Create Release
@@ -173,17 +173,12 @@ jobs:
 
           ### Quick install
 
-          **macOS (Homebrew):**
-          \`\`\`
-          brew install deja-app/tap/dsr-verifier-cli
-          \`\`\`
-
           **Direct download:** grab the binary for your platform below, then verify the checksum:
           \`\`\`
           # Download the binary and the checksum file
-          curl -LO https://github.com/deja-app/dsr-verifier-cli/releases/download/${VERSION}/dsr-verifier-cli-${VERSION}-linux-amd64.tar.gz
-          curl -LO https://github.com/deja-app/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS
-          curl -LO https://github.com/deja-app/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS.asc
+          curl -LO https://github.com/Whiteseam/dsr-verifier-cli/releases/download/${VERSION}/dsr-verifier-cli-${VERSION}-linux-amd64.tar.gz
+          curl -LO https://github.com/Whiteseam/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS
+          curl -LO https://github.com/Whiteseam/dsr-verifier-cli/releases/download/${VERSION}/SHA256SUMS.asc
 
           # Verify the GPG signature on the checksum file
           gpg --keyserver keys.openpgp.org --recv-keys <RELEASE_KEY_FINGERPRINT>
@@ -195,7 +190,7 @@ jobs:
 
           ### Reproducible builds
 
-          Any auditor can rebuild from source and confirm their binary matches the published SHA-256. See [BUILD.md](https://github.com/deja-app/dsr-verifier-cli/blob/main/BUILD.md) for the full procedure.
+          Any auditor can rebuild from source and confirm their binary matches the published SHA-256. See [BUILD.md](https://github.com/Whiteseam/dsr-verifier-cli/blob/main/BUILD.md) for the full procedure.
           EOF
 
       - name: Create GitHub Release
@@ -206,35 +201,3 @@ jobs:
             --title "dsr-verifier-cli ${GITHUB_REF_NAME}" \
             --notes-file release-notes.md \
             dist/*
-
-      - name: Dispatch Homebrew tap update
-        env:
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-        run: |
-          if [ -z "${HOMEBREW_TAP_TOKEN}" ]; then
-            echo "Skipping Homebrew tap update (HOMEBREW_TAP_TOKEN not configured)."
-            exit 0
-          fi
-
-          VERSION="${GITHUB_REF_NAME}"
-          SHA256_DARWIN_AMD64=$(grep "darwin-amd64.tar.gz" dist/SHA256SUMS | awk '{print $1}')
-          SHA256_DARWIN_ARM64=$(grep "darwin-arm64.tar.gz" dist/SHA256SUMS | awk '{print $1}')
-          SHA256_LINUX_AMD64=$(grep  "linux-amd64.tar.gz"  dist/SHA256SUMS | awk '{print $1}')
-          SHA256_LINUX_ARM64=$(grep  "linux-arm64.tar.gz"  dist/SHA256SUMS | awk '{print $1}')
-
-          if ! curl -sf -X POST \
-            -H "Accept: application/vnd.github.v3+json" \
-            -H "Authorization: token ${HOMEBREW_TAP_TOKEN}" \
-            "https://api.github.com/repos/deja-app/homebrew-tap/dispatches" \
-            -d "{
-              \"event_type\": \"new-release\",
-              \"client_payload\": {
-                \"version\": \"${VERSION}\",
-                \"sha256_darwin_amd64\": \"${SHA256_DARWIN_AMD64}\",
-                \"sha256_darwin_arm64\": \"${SHA256_DARWIN_ARM64}\",
-                \"sha256_linux_amd64\": \"${SHA256_LINUX_AMD64}\",
-                \"sha256_linux_arm64\": \"${SHA256_LINUX_ARM64}\"
-              }
-            }"; then
-            echo "WARNING: Homebrew tap dispatch failed (token may need updating in repo secrets). Update the formula manually."
-          fi

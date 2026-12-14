@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	dsrerrors "github.com/deja-app/dsr-verifier-cli/internal/errors"
+	dsrerrors "github.com/whiteseam/dsr-verifier-cli/internal/errors"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────
