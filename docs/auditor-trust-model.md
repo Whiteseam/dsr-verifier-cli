@@ -153,6 +153,9 @@ Verify the GPG signature on `SHA256SUMS` (this proves the Déjà release key
 signed those checksums). Then check your binary's SHA-256 against the file.
 
 ```bash
+# Release key fingerprint: 0084 0397 7043 0E49 8D12 B7CF 1674 99F7 4FC8 4E5C
+curl -LO https://www.whiteseam.com/release-key.asc
+gpg --import release-key.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
 ```
