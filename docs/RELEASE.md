@@ -143,7 +143,11 @@ Alternatively, this step can be automated as part of the release pipeline
 
 **The GPG private key is never committed to any repository.** It lives
 exclusively in GitHub Secrets and in secure cold storage. The public key
-is published at `https://deja.dev/release-key.asc` and on public keyservers.
+is published at `https://www.whiteseam.com/release-key.asc`. Its fingerprint
+is `0084 0397 7043 0E49 8D12 B7CF 1674 99F7 4FC8 4E5C` (Ed25519, made
+15 Dec 2026, expires 14 Dec 2028). It is not on a keyserver. The release
+workflow refuses to sign with any other key. Releases up to v1.7.2 were
+signed with the previous repository's key, not this one.
 
 ---
 
